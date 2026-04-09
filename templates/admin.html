@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="text-warning">Admin Panel</h3>
+<table class="table table-bordered">
+  <thead class="table-dark">
+    <tr><th>ID</th><th>Username</th><th>Email</th><th>Admin</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.username }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ 'Yes' if u.is_admin else 'No' }}</td>
+      <td>
+        {% if u.id != current_user.id %}
+        <a href="{{ url_for('delete_user', id=u.id) }}" class="btn btn-sm btn-danger"
+           onclick="return confirm('Delete user?')">Delete</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

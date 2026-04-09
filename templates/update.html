@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Update Student</h3>
+<div class="card">
+  <div class="card-body">
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.first_name.label(class="form-label") }}
+        {{ form.first_name(class="form-control") }}
+        {% for err in form.first_name.errors %}<div class="text-danger">{{ err }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        {{ form.last_name.label(class="form-label") }}
+        {{ form.last_name(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control") }}
+        {% for err in form.email.errors %}<div class="text-danger">{{ err }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        {{ form.age.label(class="form-label") }}
+        {{ form.age(class="form-control") }}
+      </div>
+      {{ form.submit(class="btn btn-warning") }}
+      <a href="{{ url_for('home') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

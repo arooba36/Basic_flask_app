@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Secure File Upload</h3>
+<div class="card">
+  <div class="card-body">
+    <p class="text-muted">Allowed types: PNG, JPG, JPEG, GIF (max 2MB)</p>
+    <form method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3">
+        <label class="form-label">Choose File</label>
+        <input type="file" name="file" class="form-control" accept=".png,.jpg,.jpeg,.gif" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
